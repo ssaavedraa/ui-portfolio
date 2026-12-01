@@ -2,58 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
+/* avoid-ai-design-ignore: SD2 Collider event-display world uses several signal
+   colours by type (cyan, gold, red, steel), not one accent over neutral. */
+/* avoid-ai-design-ignore: SD9 near-black detector vacuum, not a slate default. */
+:root {
+  color-scheme: dark;
+  --ground: #08080a;
+  --panel: #0e1014;
+  --ink: #eef1f5;
+  --gray: #c6c6c5;
+  --muted: #8893a3;
+  --ring: #27394f;
+  --steel: #5b7fb0;
+  --cyan: #5ad1ff;
+  --gold: #ecc14a;
+  --energy: #e5484d;
+  --rule: rgba(170, 196, 228, 0.12);
+  --rule-strong: rgba(170, 196, 228, 0.22);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-  text-decoration: none;
 }
 
 html {
+  background: var(--ground);
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #223146 var(--ground);
+  scrollbar-width: thin;
 }
 
 body {
-  width: 100vw;
-  height: auto;
-  height: auto;
-  background: #1f242d;
-  color: white;
-  overflow-y: auto;
-  overflow-x: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(130% 90% at 72% -5%, rgba(70, 86, 112, 0.09), transparent 58%),
+    var(--ground);
+  color: var(--ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-*::-webkit-scrollbar-track {
-  background-color: #1f242d;
+/* Browser surfaces wear the design, not the defaults */
+::selection {
+  background: var(--cyan);
+  color: #04202b;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ground);
+}
+::-webkit-scrollbar-thumb {
+  background: #223146;
+  border: 3px solid var(--ground);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4765;
+}
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-*::-webkit-scrollbar {
-  width: 2px;
-  background-color: #1f242d;
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
-*::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 238, 255, 0.555);
-  border-radius: 6px;
+.panel-glow {
+  background: linear-gradient(160deg, rgba(90, 209, 255, 0.05), transparent 42%),
+    var(--panel);
 }
 
-.button-shadow {
-  box-shadow: inset 0px 0px 15px 3px rgba(177, 243, 255, 0.8), 3px 2px 5px 3px rgba(0, 0, 0, 0.3);
+/* ---- The authored moment: the event fires from the core on load ---- */
+.evt-core {
+  transform-origin: center;
+  animation: core-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.evt-ring {
+  transform-origin: center;
+  animation: ring-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.evt-track {
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  animation: track-fire 1100ms cubic-bezier(0.22, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+.evt-wedge {
+  transform-origin: center;
+  opacity: 0;
+  animation: wedge-in 500ms ease-out forwards;
+  animation-delay: var(--delay, 700ms);
+}
+.evt-label {
+  opacity: 0;
+  animation: label-in 500ms ease-out forwards;
+  animation-delay: var(--delay, 900ms);
+}
+@keyframes core-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ring-in { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes track-fire { to { stroke-dashoffset: 0; } }
+@keyframes wedge-in { to { opacity: 1; } }
+@keyframes label-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---- ambient life: the detector stays live (slow, low, non-invasive) ---- */
+.evt-pulse {
+  transform-origin: center;
+  animation: evt-pulse 4.6s ease-in-out 1.7s infinite;
+}
+.evt-ripple {
+  transform-origin: center;
+  opacity: 0;
+  animation: evt-ripple 7s ease-out infinite;
+}
+.evt-twinkle {
+  animation: evt-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes evt-pulse {
+  0%, 100% { opacity: 0.09; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.14); }
+}
+@keyframes evt-ripple {
+  0% { opacity: 0.42; transform: scale(0.3); }
+  65% { opacity: 0; }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+@keyframes evt-twinkle {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.6; }
 }
 
-.blue-shadow {
-  filter: drop-shadow(-2px 0px 8px #0ef);
-}
-
-.card-shadow {
-  box-shadow: inset 0px 0px 40px 2px rgba(115, 123, 139, 0.2), 3px 2px 5px 3px rgba(0, 0, 0, 0.3);
-}
-
-.inner-shadow {
-  box-shadow: 0px 0px 6px 4px rgba(75, 73, 73, 0.151), inset 3px 2px 5px 3px rgba(0, 0, 0, 0.164);
-}
-
-.shine {
-  box-shadow: inset 3px 0px 6px 1px rgba(148, 148, 148, 0.582), 3px 0px 5px 3px rgba(0, 0, 0, 0.164);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .evt-core, .evt-ring, .evt-wedge, .evt-label { animation: none; opacity: 1; transform: none; }
+  .evt-track { animation: none; stroke-dashoffset: 0; }
+  .evt-pulse, .evt-ripple, .evt-twinkle { animation: none; }
+  .evt-ripple { opacity: 0; }
+  .evt-twinkle { opacity: 0.3; }
 }

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Santiago Saavedra — Collider",
+  "extensions": {
+    "colorMeta": {
+      "cyan": { "role": "primary", "displayName": "Signal Cyan", "canonical": "#5ad1ff", "tonalRamp": ["#071c25", "#0c3346", "#114a66", "#1a6b92", "#2f93c2", "#5ad1ff", "#8fe0ff", "#c3f0ff"] },
+      "gold": { "role": "secondary", "displayName": "Signal Gold", "canonical": "#ecc14a", "tonalRamp": ["#2a2109", "#453612", "#63501c", "#8a6f26", "#b89333", "#ecc14a", "#f3d684", "#f9ebbd"] },
+      "steel": { "role": "secondary", "displayName": "Signal Steel", "canonical": "#5b7fb0", "tonalRamp": ["#111a28", "#1d2d44", "#2a4160", "#3a5880", "#4b6b9a", "#5b7fb0", "#8aa4c8", "#bcccdf"] },
+      "energy": { "role": "tertiary", "displayName": "Signal Energy Red", "canonical": "#e5484d", "tonalRamp": ["#2d0d0e", "#471315", "#661a1d", "#8f2529", "#bf3338", "#e5484d", "#ef8488", "#f8bfc1"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#eef1f5", "tonalRamp": ["#14161a", "#22262c", "#363c45", "#565e6a", "#8991a0", "#b7bdc8", "#dadee4", "#eef1f5"] },
+      "gray": { "role": "neutral", "displayName": "Signature Gray", "canonical": "#c6c6c5", "tonalRamp": ["#17171a", "#26262a", "#3a3a3d", "#595959", "#808080", "#a3a3a2", "#c6c6c5", "#e4e4e3"] },
+      "muted": { "role": "neutral", "displayName": "Cool Muted Steel", "canonical": "#8893a3", "tonalRamp": ["#141821", "#212834", "#323b49", "#4a5566", "#656f80", "#8893a3", "#aab2bf", "#ccd2db"] },
+      "ring": { "role": "neutral", "displayName": "Ring Steel", "canonical": "#27394f", "tonalRamp": ["#0b1118", "#121c27", "#1b2a3a", "#27394f", "#345070", "#466a92", "#6e8db0", "#9db3cd"] },
+      "ground": { "role": "neutral", "displayName": "Detector Vacuum", "canonical": "#08080a", "tonalRamp": ["#08080a", "#0e1014", "#161922", "#222733", "#333a49", "#4a5466", "#6a7589", "#97a1b2"] },
+      "panel": { "role": "neutral", "displayName": "Readout Panel", "canonical": "#0e1014", "tonalRamp": ["#08080a", "#0e1014", "#171b22", "#242a33", "#363d49", "#4e5666", "#6f7889", "#9aa3b3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero statement only. One per page." },
+      "headline": { "displayName": "Headline", "purpose": "Principios statements — large, quiet ink." },
+      "title": { "displayName": "Title", "purpose": "Work titles and trajectory station roles." },
+      "body": { "displayName": "Body", "purpose": "Supporting prose in gray/muted, ~48-64ch." },
+      "label": { "displayName": "Readout Label", "purpose": "All mono data and labels — section headings, years, stack, codes, panel keys. Tabular numerals." }
+    },
+    "shadows": [],
+    "glow": [
+      { "name": "radial-vacuum", "value": "radial-gradient(130% 90% at 72% -5%, rgba(70,86,112,0.09), transparent 58%)", "purpose": "Faint steel atmosphere on the body ground at top-right." },
+      { "name": "panel-glow", "value": "linear-gradient(160deg, rgba(90,209,255,0.05), transparent 42%)", "purpose": "Cyan wash over readout panels (layered over #0e1014)." },
+      { "name": "evt-bloom", "value": "feGaussianBlur stdDeviation=3 (SVG filter #evtGlow)", "purpose": "Optical bloom on live tracks, core, and pulse. Live elements only." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Load settle for core, rings, modules." },
+      { "name": "ease-fire", "value": "cubic-bezier(0.22, 1, 0.3, 1)", "purpose": "Track-fire (stroke-dashoffset) outward from the core." },
+      { "name": "ease-state", "value": "ease / ease-out", "purpose": "Opacity isolation (240ms) and pointer parallax (220ms)." },
+      { "name": "load-core-in", "value": "core-in 700ms both", "purpose": "Core scales up from 0 on load." },
+      { "name": "load-ring-in", "value": "ring-in 900ms both", "purpose": "Rings and modules settle in, staggered." },
+      { "name": "load-track-fire", "value": "track-fire 1100ms forwards", "purpose": "Tracks draw outward via stroke-dashoffset, staggered by --delay." },
+      { "name": "load-label-in", "value": "label-in / wedge-in 500ms forwards", "purpose": "Calorimeter wedges and leader-line readouts resolve last." },
+      { "name": "ambient-pulse", "value": "evt-pulse 4.6s ease-in-out infinite", "purpose": "Slow breathing of the core halo." },
+      { "name": "ambient-ripple", "value": "evt-ripple 7s ease-out infinite", "purpose": "Two expanding event-echo rings (cyan, steel)." },
+      { "name": "ambient-twinkle", "value": "evt-twinkle 3.4s ease-in-out infinite", "purpose": "A few field readings twinkle." },
+      { "name": "reduced-motion", "value": "all animations disabled; content shown in final state", "purpose": "prefers-reduced-motion halts fire and ambient life; echoes hidden, twinkle fixed at 0.3." }
+    ],
+    "parallax": { "trackLayer": "translate up to ±16px x / ±11px y from pointer position, transition 220ms ease-out" },
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "layout": {
+      "container": "1180px",
+      "gutter": "24px → 40px (md)",
+      "sectionRhythm": "64px → 96px (md), hairline rule-strong between sections",
+      "heroGrid": "0.82fr / 1fr at lg; instrument stacks above text on mobile"
+    }
+  },
+  "components": [
+    {
+      "name": "CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The one button style — outlined cyan 'Escríbeme', with a leading square marker.",
+      "html": "<a class=\"ds-cta\" href=\"#\"><span class=\"ds-cta-dot\" aria-hidden=\"true\"></span> Escríbeme</a>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(90,209,255,0.6); background: transparent; color: #5ad1ff; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 13px; padding: 10px 20px; border-radius: 0; text-decoration: none; transition: background 0.2s; } .ds-cta-dot { width: 7px; height: 7px; background: #5ad1ff; } .ds-cta:hover { background: rgba(90,209,255,0.10); } .ds-cta:focus-visible { outline: 2px solid #5ad1ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Stack Tag",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "A static, hairline-bordered mono tag labelling a technology.",
+      "html": "<span class=\"ds-tag\">Go</span>",
+      "css": ".ds-tag { display: inline-block; border: 1px solid rgba(170,196,228,0.12); color: #8893a3; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; padding: 4px 10px; border-radius: 0; }"
+    },
+    {
+      "name": "Section Label",
+      "kind": "custom",
+      "refersTo": "section-label",
+      "description": "The true section heading — a slash-prefixed, lowercase mono readout tag.",
+      "html": "<h2 class=\"ds-section-label\">/ trayectoria</h2>",
+      "css": ".ds-section-label { margin: 0 0 36px; color: #8893a3; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; font-weight: 400; }"
+    },
+    {
+      "name": "Readout Panel",
+      "kind": "card",
+      "refersTo": "card-readout",
+      "description": "The work-piece card — tonal panel with a cyan glow wash, hairline border, and a top-left signal bar.",
+      "html": "<article class=\"ds-panel\"><span class=\"ds-panel-bar\" aria-hidden=\"true\"></span><div class=\"ds-panel-code\"><span class=\"ds-panel-sq\"></span><span>PAGOS</span></div><h3 class=\"ds-panel-title\">Un ledger de doble partida</h3></article>",
+      "css": ".ds-panel { position: relative; background: linear-gradient(160deg, rgba(90,209,255,0.05), transparent 42%), #0e1014; border: 1px solid rgba(170,196,228,0.12); border-radius: 0; padding: 36px; transition: border-color 0.2s; } .ds-panel:hover { border-color: rgba(170,196,228,0.22); } .ds-panel-bar { position: absolute; left: 0; top: 0; height: 3px; width: 56px; background: #ecc14a; } .ds-panel-code { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .ds-panel-sq { width: 9px; height: 9px; background: #ecc14a; } .ds-panel-code span:last-child { color: #8893a3; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; } .ds-panel-title { margin: 0; color: #eef1f5; font-family: Archivo, ui-sans-serif, sans-serif; font-size: 27px; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Fixed bar on the vacuum ground with a bottom hairline; muted links, cyan active.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"/\">Santiago Saavedra</a><nav><a class=\"ds-nav-link ds-active\" aria-current=\"page\" href=\"/\">Trabajo</a><a class=\"ds-nav-link\" href=\"/projects\">Proyectos</a><a class=\"ds-nav-link\" href=\"/contact\">Contacto</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 40px; background: #08080a; border-bottom: 1px solid rgba(170,196,228,0.12); } .ds-nav-brand { color: #eef1f5; font-family: Archivo, ui-sans-serif, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; } .ds-nav nav { display: flex; gap: 36px; } .ds-nav-link { color: #8893a3; font-family: Archivo, ui-sans-serif, sans-serif; font-size: 14px; text-decoration: none; transition: color 0.2s; } .ds-nav-link:hover { color: #eef1f5; } .ds-nav-link.ds-active { color: #5ad1ff; }"
+    },
+    {
+      "name": "Readout List Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "A key/value readout line (EVENTO ACTUAL panel) — mono, tabular, fixed-width key.",
+      "html": "<dl class=\"ds-readout\"><div class=\"ds-readout-head\">EVENTO ACTUAL</div><div class=\"ds-readout-row\"><dt>Rol</dt><dd>Backend Engineer</dd></div></dl>",
+      "css": ".ds-readout { border-top: 1px solid rgba(170,196,228,0.12); padding-top: 24px; font-family: 'Spline Sans Mono', ui-monospace, monospace; } .ds-readout-head { color: #8893a3; font-size: 11px; letter-spacing: 0.06em; margin-bottom: 8px; } .ds-readout-row { display: flex; align-items: baseline; gap: 16px; font-size: 13px; } .ds-readout-row dt { width: 52px; flex-shrink: 0; color: #8893a3; } .ds-readout-row dd { margin: 0; color: #eef1f5; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Detector Readout",
+    "overview": "The site is a particle-physics event display, not a portfolio page. One engineer's work is rendered as a single collision event: threads fire from a central 'now' core outward through concentric detector rings, each track colour-coded by the type of work it represents. Everything on the surface behaves like instrument chrome — hairline detector rings, tabular readout panels, leader-line labels, a calorimeter energy bank — and the one human mark in the whole machine is the handwritten signature at the top left. The personality is precise, cool, and legible: a near-black vacuum lets a handful of saturated signal colours do all the talking, and monospace carries every real measurement the way a readout panel would. It is deliberately not the flat dark developer portfolio, and deliberately not a single-accent-on-slate template. Depth is earned, never faked: there are no drop shadows anywhere — layering comes from tonal panels, hairline rules, a soft radial vacuum glow, and the SVG's own Gaussian bloom on live tracks and the core.",
+    "keyCharacteristics": [
+      "Near-black detector vacuum with multiple signal colours by type, never one accent.",
+      "Monospace reserved for real data and labels; grotesque for everything human-readable.",
+      "Zero border radius — sharp corners, square markers, hairline borders throughout.",
+      "A live, interactive SVG event display as the centrepiece; the signature as the sole organic mark.",
+      "Flat by construction: depth from tone, rules, and glow, not shadow."
+    ],
+    "rules": [
+      { "name": "The Signal-By-Type Rule", "body": "Colour is never decoration — each signal colour names a type of work (cyan = arquitectura, gold = pagos/plataforma, steel = legacy, red = equipo/present). A single surface may show all four at once because each one carries meaning. Never introduce a colour that doesn't encode a domain, and never recolour a domain for variety.", "section": "colors" },
+      { "name": "The Vacuum Rule", "body": "The ground is a true near-black detector vacuum (#08080a), not a slate or charcoal. Signal colours read as light against emptiness; a lifted grey ground would kill them.", "section": "colors" },
+      { "name": "The Readout Rule", "body": "Spline Sans Mono appears only on real data and its labels — years, stack, figures, domain codes, section labels, panel keys. It is the measurement grammar, never decorative chrome, and never body prose. Prose is always Archivo.", "section": "typography" },
+      { "name": "The Section-Label Rule", "body": "Section headings are mono, muted, lowercase, prefixed with a slash (/ trayectoria). They are the true h2 for their section — a readout tag, not a decorative eyebrow over a separate headline.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Surfaces never cast a shadow. If something must separate from the ground, it does so with a hairline rule, a one-step tonal panel, or glow — never a box-shadow.", "section": "elevation" },
+      { "name": "The Glow-Is-Alive Rule", "body": "Bloom belongs only to things that are 'live' — the core, firing tracks, the CTA on selection. Static chrome (rings, modules, rules) stays crisp and unglowed.", "section": "elevation" },
+      { "name": "The Sharp-Corner Rule", "body": "Nothing in the chrome is rounded. Radius is 0; 'dots' are squares. Curvature exists only inside the event-display SVG.", "section": "shapes" },
+      { "name": "The One Human Mark Rule", "body": "The handwritten signature SVG is the single organic, human gesture in the whole instrument. Nothing else is allowed to be hand-drawn, playful, or decorative; the contrast is the point.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep the ground a true near-black vacuum (#08080a) and let signal colours read as light against it.",
+      "Do use a signal colour only to encode a work type (cyan/gold/steel/red), and show several at once when several types are present.",
+      "Do set every real datum — years, stack, figures, labels, section headings — in Spline Sans Mono with tabular numerals.",
+      "Do separate content with hairline rules and tonal panels; keep corners sharp (0 radius) and markers square.",
+      "Do reserve glow and motion for things that are 'live'; disable all motion under prefers-reduced-motion and keep every text legible without JS."
+    ],
+    "donts": [
+      "Don't collapse the palette to one accent on neutral, or recolour a domain for variety — that breaks the Signal-By-Type Rule.",
+      "Don't add drop shadows, rounded corners, or round 'dot' markers; depth is tonal and corners are sharp.",
+      "Don't set body prose in the mono face, or set data/labels in Archivo — the two faces have fixed jobs.",
+      "Don't add a theme switcher or a light mode; this world is dark-only by construction.",
+      "Don't introduce a second hand-drawn or decorative element to compete with the signature."
+    ]
+  }
+}

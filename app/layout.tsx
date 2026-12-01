@@ -1,40 +1,49 @@
 import { Metadata } from 'next'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/react'
+import Script from 'next/script'
 
 import '../styles/globals.css'
 
 import { Header } from './ui/Header/Header'
-import { URL } from 'url'
-import Script from 'next/script'
+
+const archivo = localFont({
+  src: [
+    { path: '../assets/fonts/archivo-latin.woff2', weight: '100 900', style: 'normal' },
+  ],
+  variable: '--font-archivo',
+  display: 'swap',
+})
+
+const mono = localFont({
+  src: [
+    { path: '../assets/fonts/spline-sans-mono-latin.woff2', weight: '300 700', style: 'normal' },
+  ],
+  variable: '--font-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: 'Santiago Saavedra A. | Fullstack Developer',
-  description: 'Explore my captivating realm. Download my CV, connect with my networks, and navigate through a dynamic landing page.',
+  metadataBase: new URL('https://santiagosaavedra.com.co'),
+  title: 'Santiago Saavedra — Backend / Infraestructura',
+  description: 'Ingeniero de backend. Diseño sistemas y ordeno los que crecieron sin plan.',
   openGraph: {
-    title: 'Santiago Saavedra A. | Fullstack Developer',
-    description: 'Explore my captivating realm. Download my CV, connect with my networks, and navigate through a dynamic landing page.',
+    title: 'Santiago Saavedra — Backend / Infraestructura',
+    description: 'Ingeniero de backend. Diseño sistemas y ordeno los que crecieron sin plan.',
     url: 'https://santiagosaavedra.com.co',
-    siteName: 'Santiago Saavedra A.',
-    images: [
-      {
-        url: '/D04oghv.png',
-        width: 800,
-        height: 800
-      }
-    ],
-    locale: 'en_US',
+    siteName: 'Santiago Saavedra',
+    locale: 'es_CO',
     type: 'website',
   },
-  metadataBase: new URL('https://i.imgur.com')
 }
 
-export default function RootLayout({
+export default function RootLayout ({
   children,
 }: {
   children: React.ReactNode
-}) {
+}): JSX.Element {
   return (
-    <html lang="en">
+    <html lang="es" className={`${archivo.variable} ${mono.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" sizes="any" />
       </head>
@@ -49,7 +58,7 @@ export default function RootLayout({
             });
         `}
       </Script>
-      <body className='h-auto overflow-y-auto lg:overflow-y-hidden'>
+      <body>
         <Header />
         {children}
         <Analytics />
